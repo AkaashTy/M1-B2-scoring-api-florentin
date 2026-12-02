@@ -1,0 +1,25 @@
+# M1-B2 — requirements
+# Python 3.11
+
+# API
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+pydantic==2.10.3
+
+# Dépendances indirectes figées (évite les avertissements de dépréciation
+# au lancement des tests et les écarts d'un poste à l'autre).
+starlette==0.41.3
+anyio==4.6.2.post1
+
+# Modèle ML (doit matcher la version M1-B1 pour reload joblib)
+scikit-learn==1.5.1
+pandas==2.2.2
+numpy==1.26.4
+joblib==1.4.2
+
+# Logging
+loguru==0.7.3
+
+# Tests
+pytest==8.3.4
+httpx==0.28.1          # nécessaire pour TestClient
