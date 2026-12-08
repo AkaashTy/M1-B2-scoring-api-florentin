@@ -101,14 +101,19 @@ async def info() -> dict:
 @app.post("/predict", response_model=Prediction, status_code=status.HTTP_200_OK)
 async def predict(application: LoanApplication, request: Request) -> Prediction:
     """Predict default risk for one loan application.
-
-    TODO — Implement:
-      1. Convert application to a single-row DataFrame
-      2. Call model.predict() and model.predict_proba()
-      3. Return Prediction with request_id from request.state
     """
     
-    # prediction = inference.
-    # TODO — Implement (cf. mini-cours 01_FastAPI_Pydantic_ml_essentiel.md)
-    raise NotImplementedError("Implement /predict endpoint")
-    # return prediction
+    request_id = request.state.request_id  # posé par LoggingMiddleware, comme dans le squelette
+    try:
+        X = pd.DataFrame([application.model_dump()])
+        pred = int(app.state.model.predict(X)[0])
+        proba = float(app.state.model.predict_proba(X)[0, 1])
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Prediction failed: {exc}") from exc
+
+    return Prediction(
+        prediction=pred,
+        probability=round(proba, 4),
+        model_version=app.state.metadata["model_version"],
+        request_id=request_id,
+    )
