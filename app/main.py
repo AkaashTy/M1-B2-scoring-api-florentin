@@ -85,12 +85,17 @@ async def health() -> HealthResponse:
 @app.get("/info")
 async def info() -> dict:
     """Return loaded model metadata.
-
-    TODO — Return the 5 required metadata keys (model_version, created_at,
-    sklearn_version, dataset_sha256, metrics_holdout) plus api_version.
     """
-    # TODO — Implement (cf. mini-cours 05_Versionning_modele_essentiel.md)
-    raise NotImplementedError("Implement /info endpoint")
+    meta = app.state.metadata
+    return {
+        "api_version": app.version,
+        "model_name": meta["model_name"],
+        "model_version": meta["model_version"],
+        "created_at": meta["created_at"],
+        "metrics_holdout": meta["metrics_holdout"],
+        "sklearn_version": meta["sklearn_version"],
+        "dataset_sha256": meta["dataset_sha256"],
+    }
 
 
 @app.post("/predict", response_model=Prediction, status_code=status.HTTP_200_OK)
@@ -102,5 +107,8 @@ async def predict(application: LoanApplication, request: Request) -> Prediction:
       2. Call model.predict() and model.predict_proba()
       3. Return Prediction with request_id from request.state
     """
+    
+    # prediction = inference.
     # TODO — Implement (cf. mini-cours 01_FastAPI_Pydantic_ml_essentiel.md)
     raise NotImplementedError("Implement /predict endpoint")
+    # return prediction
