@@ -23,14 +23,24 @@ def client() -> TestClient:
 def valid_payload() -> dict:
     """Valid loan application payload.
 
-    TODO — Align with the actual LoanApplication schema and feature_columns
-    (numeric + categorical) of pyrenex_risk_v2.json. The example below is a placeholder.
+    First complete row (no empty value) of M1-B1 lending_club_holdout.csv,
+    restricted to the feature_columns of pyrenex_risk_v2.json.
     """
     return {
-        "loan_amnt": 10000,
+        # numeric
+        "loan_amnt": 7600.0,
+        "int_rate": 11.39,
+        "installment": 250.22,
+        "annual_inc": 72500.0,
+        "dti": 13.12,
+        "delinq_2yrs": 1.0,
+        "fico_range_low": 725.0,
+        "revol_util": 48.0,
+        # categorical
         "term": "36 months",
-        "int_rate": 12.5,
-        "annual_inc": 60000,
+        "grade": "B",
+        "emp_length": "3 years",
+        "home_ownership": "MORTGAGE",
+        "verification_status": "Verified",
         "purpose": "debt_consolidation",
-        # TODO — Add the remaining fields
     }
