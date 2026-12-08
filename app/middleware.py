@@ -30,6 +30,11 @@ class LoggingMiddleware(BaseHTTPMiddleware):
             raise
 
         latency_ms = round((time.perf_counter() - start) * 1000, 2)
+        # endpoint = route template ("/predict", "/items/{id}"), stable across
+        # requests: lets us group/count calls per route without high-cardinality
+        # paths. Unmatched routes (404) fall back to "unmatched".
+        route = request.scope.get("route")
+        endpoint = getattr(route, "path", "unmatched")
         log_level = (
             "INFO" if status_code < 400
             else "WARNING" if status_code < 500
@@ -41,6 +46,7 @@ class LoggingMiddleware(BaseHTTPMiddleware):
             "{method} {path} {status} {latency_ms}ms",
             method=request.method,
             path=request.url.path,
+            endpoint=endpoint,
             status=status_code,
             latency_ms=latency_ms,
         )
