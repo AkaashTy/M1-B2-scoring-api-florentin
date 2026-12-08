@@ -12,6 +12,7 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request, status
+from fastapi.middleware.cors import CORSMiddleware
 from loguru import logger
 
 from app.middleware import LoggingMiddleware
@@ -67,6 +68,13 @@ app = FastAPI(
     version="0.1.0",
     description="API serving the Pyrenex Crédit credit-risk scoring model.",
     lifespan=lifespan,
+)
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:3000"],   # liste explicite, jamais "*" en prod
+    allow_credentials=True,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"],
 )
 app.add_middleware(LoggingMiddleware)
 
