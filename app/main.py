@@ -11,13 +11,13 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Request, status
+from fastapi import FastAPI, HTTPException, Request, status, Depends
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPBearer
 from loguru import logger
 
 from app.middleware import LoggingMiddleware
 from app.schemas import HealthResponse, LoanApplication, Prediction
-
 # --- Loguru configuration ---------------------------------------------------
 
 LOGS_DIR = Path(__file__).parent.parent / "logs"
@@ -78,6 +78,8 @@ app.add_middleware(
 )
 app.add_middleware(LoggingMiddleware)
 
+bearer_scheme = HTTPBearer(auto_error=False)
+
 
 # --- Routes -----------------------------------------------------------------
 
@@ -106,7 +108,7 @@ async def info() -> dict:
     }
 
 
-@app.post("/predict", response_model=Prediction, status_code=status.HTTP_200_OK)
+@app.post("/predict", response_model=Prediction, status_code=status.HTTP_200_OK, dependencies=[Depends(bearer_scheme)])
 async def predict(application: LoanApplication, request: Request) -> Prediction:
     """Predict default risk for one loan application.
     """
