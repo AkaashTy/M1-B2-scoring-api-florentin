@@ -1,5 +1,4 @@
 # Dockerfile — M1-B2 Pyrenex Risk API
-# TODO — Complète les sections marquées (cf. mini-cours 02_Dockerfile_Python_essentiel.md)
 
 # 1. Base image (fournie — python:3.11-slim, légère et suffisante ici)
 FROM python:3.11-slim

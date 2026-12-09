@@ -1,6 +1,4 @@
 """Pyrenex Risk API — entry point.
-
-TODO — Complete the routes /info and /predict.
 """
 from __future__ import annotations
 
